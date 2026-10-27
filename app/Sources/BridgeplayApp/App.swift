@@ -7,6 +7,7 @@ struct BridgeplayApp: App {
     @State private var status = SystemStatus()
     @State private var prefixes = PrefixesModel()
     @State private var games = GamesModel()
+    @State private var myGames = MyGamesModel()
     @State private var pane: Pane = .status
     @State private var showsSetup = false
     @Environment(\.openWindow) private var openWindow
@@ -18,8 +19,12 @@ struct BridgeplayApp: App {
                 .environment(status)
                 .environment(prefixes)
                 .environment(games)
+                .environment(myGames)
                 .frame(minWidth: 800, minHeight: 600)
-                .onChange(of: pane) { prefixes.forgetOutcome() }
+                .onChange(of: pane) {
+                    prefixes.forgetOutcome()
+                    myGames.forgetOutcome()
+                }
                 .onChange(of: status.snapshot?.installedRunners.map(\.id)) {
                     if prefixes.hasLoaded { Task { await prefixes.load() } }
                 }
@@ -95,6 +100,7 @@ struct BridgeplayApp: App {
                 Task {
                     switch pane {
                     case .status, .guide, .gameDefaults: await status.refresh()
+                    case .myGames: await myGames.load()
                     case .prefixes, .backups: await prefixes.load()
                     case .games:
                         await games.load()
@@ -103,7 +109,7 @@ struct BridgeplayApp: App {
                 }
             }
             .keyboardShortcut("r", modifiers: .command)
-            .disabled(pane == .status || pane == .guide || pane == .gameDefaults ? !status.isIdle : prefixes.isLoading || games.isLoading)
+            .disabled(pane == .status || pane == .guide || pane == .gameDefaults ? !status.isIdle : pane == .myGames ? myGames.isLoading : prefixes.isLoading || games.isLoading)
 
             Divider()
         }
