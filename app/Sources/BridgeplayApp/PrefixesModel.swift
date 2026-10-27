@@ -85,7 +85,7 @@ final class PrefixesModel {
     private let caches: URL?
 
     init(
-        libraries: @escaping @Sendable () -> [SteamLibrary] = { PrefixStore.libraries() },
+        libraries: @escaping @Sendable () -> [SteamLibrary] = { PrefixStore.libraries() + [GameStore.library] },
         installedTools: @escaping @Sendable () -> [InstalledTool] = { EngineSwitch.availableTools() },
         rebuild: @escaping @Sendable (WinePrefix, InstalledTool) throws -> URL? = {
             try PrefixTools.recreate($0, as: $1)
