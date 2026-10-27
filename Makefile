@@ -99,7 +99,7 @@ DEPS := $(OBJS:.o=.d)
         tests-list overlay-shim overlay-shim-install overlay-shim-tests \
         overlay-shim-bench iconmaker icon \
         appinfo helpers-install ntdll-resolve detourcheck bridge runcheck compatcheck \
-        compatsvc-check prefixstate-check breakercheck clientgatecheck pauselistcheck inputmonitorcheck shortcutcheck scriptcheck envcheck buildcheck settingscheck routecheck bridgecheck envpasscheck prefixnotecheck powernotecheck toolkitnotecheck exitcheck anticheatcheck alertcheck launchprogresscheck warmcheck gamedrivecheck fontlinkcheck \
+        compatsvc-check prefixstate-check breakercheck clientgatecheck pauselistcheck inputmonitorcheck shortcutcheck scriptcheck envcheck buildcheck settingscheck routecheck bridgecheck standalonecheck envpasscheck prefixnotecheck powernotecheck toolkitnotecheck exitcheck anticheatcheck alertcheck launchprogresscheck warmcheck gamedrivecheck fontlinkcheck \
         gamefixescheck hwglcachecheck modloadercheck launchercheck padcheck mappingscheck launch-shell activatecheck stamp-check versioncheck ledgercheck stablecheck betacheck cicheck g1check compat-reported-check compat-export-check steamcanarycheck FORCE
 
 APP_PAYLOAD := app/Sources/BridgeplayApp/Resources/payload
@@ -195,6 +195,10 @@ routecheck:
 bridgecheck:
 	@if [ ! -f dylib/tests/bridgecheck.sh ]; then $(call SKIP,bridgecheck,dylib/tests/bridgecheck.sh); exit 0; fi; \
 	sh dylib/tests/bridgecheck.sh dylib/feats/compat_run.sh
+
+standalonecheck:
+	@if [ ! -f dylib/tests/standalonecheck.sh ]; then $(call SKIP,standalonecheck,dylib/tests/standalonecheck.sh); exit 0; fi; \
+	sh dylib/tests/standalonecheck.sh dylib/feats/compat_run.sh
 
 envpasscheck:
 	@if [ ! -f dylib/tests/envpasscheck.sh ]; then \
@@ -1161,7 +1165,7 @@ steamcanarycheck:
 CI_CHECKS := mincheck l10ncheck arm64-build-check \
 	sigcheck callscheck np-test-batch-check webpatch-fixtures peicon-fixtures panel-behavior spawn-env \
 	activatecheck breakercheck clientgatecheck pauselistcheck inputmonitorcheck compat-reported-import-check compat-export-check compat-regressions-check compatcheck compatsvc-check quicksettings-check displayratecheck prefixstate-check shortcutcheck launch-shell envcheck \
-	buildcheck settingscheck routecheck bridgecheck envpasscheck prefixnotecheck powernotecheck toolkitnotecheck exitcheck anticheatcheck alertcheck launchprogresscheck warmcheck gamedrivecheck fontlinkcheck launchercheck fallbackcheck \
+	buildcheck settingscheck routecheck bridgecheck standalonecheck envpasscheck prefixnotecheck powernotecheck toolkitnotecheck exitcheck anticheatcheck alertcheck launchprogresscheck warmcheck gamedrivecheck fontlinkcheck launchercheck fallbackcheck \
 	seedcheck gamefixescheck hwglcachecheck modloadercheck versioncheck ledgercheck stablecheck betacheck cicheck padcheck mappingscheck sdlaxescheck detourcheck compat-reported-check np-inventory-check steam-launch-options-check benchcheck benchabcheck steamcanarycheck np-native-tests native-shim-tests hwglcheck \
 	app-tests native-installercheck
 
