@@ -96,6 +96,11 @@ struct WinecxRelease: Sendable {
     // int2e-shim/: version.dll proxy for INT2E_SHIM=1 (forwards int 0x2e syscalls to Wine).
     // Empty on releases that do not ship it.
     let int2e: [WinecxBundledFile]
+    // wbemprox rebuilt so Win32_ComputerSystem reports AutomaticManagedPagefile TRUE, as
+    // Windows does by default; Digimon Story Time Stranger otherwise wants 8 GiB of free
+    // commit, which a Mac without swap in use can't show (wbemprox-patch/). Empty where the
+    // runtime's own is kept.
+    let wmi: [WinecxBundledFile]
     // The runner build this release unpacks to, keyed by its pinned loader, and the ntdll
     // detours for it (NtdllPatcher.byBuild).
     let runner: RunnerBuild
@@ -103,7 +108,7 @@ struct WinecxRelease: Sendable {
 
     // The app's own files, every category above.
     var bundled: [WinecxBundledFile] {
-        [gamepad, media, network, nvidia, audio, d3dx, loader, rockstar, hwgl, dxmt, int2e].flatMap { $0 }
+        [gamepad, media, network, nvidia, audio, d3dx, loader, rockstar, hwgl, dxmt, int2e, wmi].flatMap { $0 }
     }
 }
 
@@ -349,6 +354,12 @@ enum FreeEngineWinecx {
                               path: "lib/notproton-backends/int2e-shim/x86_64-windows/version.dll",
                               sha256: "8c3512cde92b70ece6609ad41ccf127f2700d551504c7a3e0acf3d5253a3b9be"),
         ],
+        // wbemprox.dll: winecx e0aa380's PE half with wbemprox-patch/winecx-automatic-pagefile.patch.
+        wmi: [
+            WinecxBundledFile(resource: "wbemprox-winecx-11.17", ext: "dll",
+                              path: "lib/wine/x86_64-windows/wbemprox.dll",
+                              sha256: "6c9ea72cd84c1aa8078782473297a9dcff3c34bd9021d9ded3d08123526f0207"),
+        ],
         runner: RunnerBuild(
             bundleVersion: "winecx-11.17",
             releaseVersion: "WineCX 11.17",
@@ -532,6 +543,8 @@ enum FreeEngineWinecx {
         hwgl: [],
         dxmt: v1117.dxmt,
         int2e: v1117.int2e,
+        // The runtime's own wbemprox: the patched one is built for 11.17 only.
+        wmi: [],
         runner: RunnerBuild(
             bundleVersion: "winecx-11.23",
             releaseVersion: "WineCX 11.23",
@@ -628,6 +641,7 @@ enum FreeEngineWinecx {
         hwgl: [],
         dxmt: [],
         int2e: [],
+        wmi: [],
         // The hash-pinned loader is what makes it free, so a CrossOver install can never be
         // taken for it.
         runner: RunnerBuild(
