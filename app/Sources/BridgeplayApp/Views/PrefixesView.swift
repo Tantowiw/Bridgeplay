@@ -107,6 +107,12 @@ struct PrefixesView: View {
         .disabled(model.selectedPrefix == nil)
         .help("Show in Finder.")
 
+        Button("Force Quit", systemImage: "xmark.octagon") {
+            if let prefix = model.selectedPrefix { model.pendingConfirmation = .forceQuit(prefix) }
+        }
+        .disabled(model.selectedPrefix == nil || model.isBusy)
+        .help("Stop the selected game when it hangs and will not close.")
+
         Button("Refresh", systemImage: "arrow.clockwise") {
             Task { await model.load() }
         }
@@ -286,6 +292,7 @@ struct PrefixesView: View {
                 Divider()
                 toolButtons(for: prefix)
                 Divider()
+                Button("Force Quit…") { model.pendingConfirmation = .forceQuit(prefix) }
                 Button("Reveal in Finder") { model.reveal(prefix) }
                 Menu("Open Log") {
                     ForEach(PrefixLog.allCases, id: \.self) { log in
