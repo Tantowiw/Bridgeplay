@@ -62,6 +62,7 @@ final class PrefixesModel {
         case deletePermanently([WinePrefix], [PrefixBackup])
         case restore(PrefixBackup)
         case clearShaderCache([WinePrefix])
+        case forceQuit(WinePrefix)
     }
 
     func backups(of prefix: WinePrefix) -> [PrefixBackup] {
@@ -83,6 +84,7 @@ final class PrefixesModel {
     private let makeBackup: @Sendable (WinePrefix) throws -> URL
     private let trash: PrefixTools.Trash
     private let caches: URL?
+    private let stop: @Sendable (WinePrefix) throws -> Bool
 
     init(
         libraries: @escaping @Sendable () -> [SteamLibrary] = { PrefixStore.libraries() + [GameStore.library] },
@@ -94,7 +96,8 @@ final class PrefixesModel {
             try PrefixTools.backUp($0)
         },
         trash: @escaping PrefixTools.Trash = PrefixTools.systemTrash,
-        caches: URL? = ShaderCache.userCaches
+        caches: URL? = ShaderCache.userCaches,
+        stop: @escaping @Sendable (WinePrefix) throws -> Bool = { try PrefixTools.forceQuit($0) }
     ) {
         self.trash = trash
         self.caches = caches
@@ -102,6 +105,7 @@ final class PrefixesModel {
         self.installedTools = installedTools
         self.rebuild = rebuild
         self.makeBackup = makeBackup
+        self.stop = stop
     }
 
     private var loadGeneration = 0
@@ -282,6 +286,17 @@ final class PrefixesModel {
         guard let tool, !isBusy else { return }
         selection = [prefix.id]
         pendingConfirmation = .rebuild([prefix], tool)
+    }
+
+    // For a game that hangs, Steam's own or a shortcut such as a launcher app adds, which the
+    // Games page does not list.
+    func forceQuit(_ prefix: WinePrefix) async {
+        await eachInTurn([prefix], stop) { done in
+            guard let step = done.first else { return nil }
+            return step.made
+                ? String(localized: "Force quit \(prefix.title).")
+                : String(localized: "\(prefix.title) is not running.")
+        }
     }
 
     @discardableResult

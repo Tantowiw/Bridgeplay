@@ -105,6 +105,21 @@ struct PrefixDialogs: ViewModifier {
             } message: {
                 Text(PrefixPrompt.restoreMessage().keepingLastWordsTogether)
             }
+            .confirmationDialog(
+                String(localized: "Force quit \(quitting?.title ?? "")?"),
+                isPresented: asking { if case .forceQuit = $0 { true } else { false } },
+                titleVisibility: .visible,
+                presenting: quitting
+            ) { prefix in
+                Button("Force Quit", role: .destructive) {
+                    model.pendingConfirmation = nil
+                    Task { await model.forceQuit(prefix) }
+                }
+                Button("Cancel", role: .cancel) { model.pendingConfirmation = nil }
+                    .keyboardShortcut(.defaultAction)
+            } message: { _ in
+                Text("Every program in the game's prefix is stopped at once, including its launcher. Progress the game has not saved is lost.")
+            }
     }
 
     private var deleting: [WinePrefix] {
@@ -148,6 +163,11 @@ struct PrefixDialogs: ViewModifier {
 
     private var restoring: PrefixBackup? {
         if case .restore(let backup) = model.pendingConfirmation { return backup }
+        return nil
+    }
+
+    private var quitting: WinePrefix? {
+        if case .forceQuit(let prefix) = model.pendingConfirmation { return prefix }
         return nil
     }
 
