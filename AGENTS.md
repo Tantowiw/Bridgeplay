@@ -43,6 +43,7 @@ change the real Steam and engines on this Mac (see [docs/DEVELOPING.md](docs/DEV
 | Steam hooks, signatures, the run script | [dylib/AGENTS.md](dylib/AGENTS.md) |
 | App, Setup Assistant, strings, Swift tests | [app/AGENTS.md](app/AGENTS.md) |
 | Add or change a gamefix, graphics backend choice | [docs/GAMEFIXES.md](docs/GAMEFIXES.md), [gamefixes/README.md](gamefixes/README.md) |
+| Find why one game crashes and fix it with a gamefix | [docs/GAME-CRASHES.md](docs/GAME-CRASHES.md) |
 | WineCX engine, patched Wine files, their pins | [docs/WINECX.md](docs/WINECX.md) and the `*-patch/` folder's README |
 | ntdll detours | [ntdll-patch/AGENTS.md](ntdll-patch/AGENTS.md) |
 | DXMT build | [docs/DXMT.md](docs/DXMT.md) |

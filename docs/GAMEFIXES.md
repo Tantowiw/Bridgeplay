@@ -1,5 +1,7 @@
 # Per-game fixes and graphics backends
 
+To find which fix a crashing game needs, see [GAME-CRASHES.md](GAME-CRASHES.md).
+
 The `run` script reads up to four optional files when a game starts. The first two apply to
 every game, and the last two are named after the game's Steam app id:
 

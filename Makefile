@@ -1138,7 +1138,7 @@ hwglcheck:
 	build/hwglcheck/attribcheck && echo "==> hwglcheck: the attribute rewrite fits its buffer"
 
 # Inventory fixtures exercise modern and legacy Steam libraries offline.
-.PHONY: np-inventory-check steam-launch-options-check benchcheck benchabcheck
+.PHONY: np-inventory-check steam-launch-options-check benchcheck benchabcheck minidumpcheck
 np-inventory-check:
 	@python3 scripts/tests/np-inventory.py
 
@@ -1148,6 +1148,10 @@ steam-launch-options-check:
 # BRIDGEPLAY_BENCH capture reader against a fixed capture.
 benchcheck:
 	@python3 scripts/tests/bench-summary.py
+
+# Crash dump reader (docs/GAME-CRASHES.md) against a minidump the test builds.
+minidumpcheck:
+	@python3 -I scripts/tests/minidump-stack.py
 
 # A/B harness: compare and the Steam-driving run mode, offline with stubs.
 benchabcheck:
@@ -1166,7 +1170,7 @@ CI_CHECKS := mincheck l10ncheck arm64-build-check \
 	sigcheck callscheck np-test-batch-check webpatch-fixtures peicon-fixtures panel-behavior spawn-env \
 	activatecheck breakercheck clientgatecheck pauselistcheck inputmonitorcheck compat-reported-import-check compat-export-check compat-regressions-check compatcheck compatsvc-check quicksettings-check displayratecheck prefixstate-check shortcutcheck launch-shell envcheck \
 	buildcheck settingscheck routecheck bridgecheck standalonecheck envpasscheck prefixnotecheck powernotecheck toolkitnotecheck exitcheck anticheatcheck alertcheck launchprogresscheck warmcheck gamedrivecheck fontlinkcheck launchercheck fallbackcheck \
-	seedcheck gamefixescheck hwglcachecheck modloadercheck versioncheck ledgercheck stablecheck betacheck cicheck padcheck mappingscheck sdlaxescheck detourcheck compat-reported-check np-inventory-check steam-launch-options-check benchcheck benchabcheck steamcanarycheck np-native-tests native-shim-tests hwglcheck \
+	seedcheck gamefixescheck hwglcachecheck modloadercheck versioncheck ledgercheck stablecheck betacheck cicheck padcheck mappingscheck sdlaxescheck detourcheck compat-reported-check np-inventory-check steam-launch-options-check benchcheck benchabcheck minidumpcheck steamcanarycheck np-native-tests native-shim-tests hwglcheck \
 	app-tests native-installercheck
 
 # app.yml runs the checks that need the built app in its build job and the rest in a
