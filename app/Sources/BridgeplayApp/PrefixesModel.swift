@@ -288,8 +288,8 @@ final class PrefixesModel {
         pendingConfirmation = .rebuild([prefix], tool)
     }
 
-    // For a game that hangs, Steam's own or a shortcut such as a launcher app adds, which the
-    // Games page does not list.
+    // For a game that hangs, Steam's own or a shortcut such as a launcher app adds, which My
+    // Games does not list.
     func forceQuit(_ prefix: WinePrefix) async {
         await eachInTurn([prefix], stop) { done in
             guard let step = done.first else { return nil }

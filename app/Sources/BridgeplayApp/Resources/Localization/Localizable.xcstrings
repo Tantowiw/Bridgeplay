@@ -12829,6 +12829,29 @@
         }
       }
     },
+    "My Games" : {
+      "comment" : "Sidebar page and menu item for the Windows games Bridgeplay starts without Steam (this fork), beside the Games page for Steam games.",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I miei giochi"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Мои игры"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我的游戏"
+          }
+        }
+      }
+    },
     "Name" : {
       "localizations" : {
         "it" : {
