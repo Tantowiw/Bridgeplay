@@ -219,6 +219,7 @@ macOS. Either way it ends in the `app gate` job.
 |---|---|
 | `scripts/np-test-game.sh`, `np-test-batch.sh` | Launch a game (or a list) with Bridgeplay and record the result under `compat/runs/` |
 | `scripts/np-inventory.py`, `np-seed-games.py`, `np_lookup.py`, `compat-table.py` | Build and query `compat/games.json` and the compatibility table |
+| `scripts/minidump-stack.py` | Show the faulting thread and its stack from a game's `crash.dmp` ([GAME-CRASHES.md](GAME-CRASHES.md)) |
 | `scripts/steam-launch-options.py` | Prepend a token to some games' Steam launch options (Steam must be closed) |
 | `scripts/sync-upstream.sh` | Merge NotProton upstream; on `main` it also bumps the patch version ([RELEASING.md](RELEASING.md#betas)) |
 | `scripts/update-gamecontrollerdb.sh` | Refresh the SDL controller mappings at a pinned commit |
