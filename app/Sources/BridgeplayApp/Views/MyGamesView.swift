@@ -127,7 +127,7 @@ struct MyGamesView: View {
 
         Toggle("Show FPS", systemImage: "speedometer", isOn: Binding(get: { model.showFPS }, set: { model.showFPS = $0 }))
             .toggleStyle(.button)
-            .help("Show the frame rate in a small window over the game when you press Play. It counts frames Wine's own Direct3D (wined3d) draws, so games on D3DMetal, DXMT or DXVK show no number.")
+            .help("Show the frame rate when you press Play. Games on D3DMetal, DXMT or DXVK show it in their top-left corner, and games on Wine's own Direct3D (wined3d) in a small window over the game.")
 
         Button("Force Quit", systemImage: "xmark.octagon") {
             model.quitting = game

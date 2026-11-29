@@ -3,6 +3,8 @@
 // game itself. It closes once the game's prefix has nothing running. Wine writes a reading
 // every 1.5 seconds (wined3d_cs_exec_present, wglSwapBuffers), averaged over that stretch,
 // so the window can follow no faster; it reads the log often to add little on top.
+// It stays hidden until the first reading: games on a Metal layer (D3DMetal, DXMT, DXVK)
+// never write one, and get overlay-shim's frame rate inside the game instead.
 
 import AppKit
 import Observation
@@ -41,7 +43,6 @@ final class FPSWindow {
         if let screen = NSScreen.main?.visibleFrame {
             panel.setFrameTopLeftPoint(NSPoint(x: screen.minX + 12, y: screen.maxY - 12))
         }
-        panel.orderFrontRegardless()
         panels[game.id] = panel
 
         let prefix = GameStore.prefix(of: game, in: root)
@@ -60,6 +61,7 @@ final class FPSWindow {
                 }.value
                 reader = next
                 if let latest = readings.last {
+                    if reading.fps == nil { panel.orderFrontRegardless() }
                     reading.fps = latest
                     lastFrame = .now
                 }
