@@ -74,6 +74,7 @@ legacy_dll=$(sed -n '/^install_legacy_steam_dll() {/,/^}/p' "$SRC")
 [ -n "$stage_block" ] && [ -n "$trigger" ] && [ -n "$legacy_dll" ] || { echo "FAIL: the bridge staging not found in $SRC"; exit 1; }
 stage_body='same_volume() { :; }
 volume_clones() { :; }
+mark() { :; }
 show_alert() { printf "alert: %s\n" "$1" >> "$log"; }
 '"$stage_block
 fi
