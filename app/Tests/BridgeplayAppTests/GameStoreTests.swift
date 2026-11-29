@@ -434,6 +434,40 @@ struct WineFPSTests {
         #expect(try debug(true, ["WINEDEBUG": "warn+all"]) == "warn+all,trace+fps")
     }
 
+    @Test("Show FPS turns on overlay-shim's frame rate unless a conf already shows the overlay")
+    func launchesWithTheOverlay() throws {
+        let work = try scratchDirectory("fps")
+        defer { try? FileManager.default.removeItem(at: work) }
+        let root = work.appending(path: "games")
+        let tools = work.appending(path: "compatibilitytools.d")
+        let gamefixes = work.appending(path: "gamefixes")
+        let tool = InstalledTool(tool: CompatTool(name: "t", flavor: .rosetta, display: "T"), build: "b")
+        let run = tools.appending(path: "t/run")
+        try FileManager.default.createDirectory(at: run.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try Data("#!/bin/sh\n".utf8).write(to: run)
+        try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: run.path)
+        let exe = work.appending(path: "Game/Game.exe")
+        try FileManager.default.createDirectory(at: exe.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try Data().write(to: exe)
+        var game = try GameStore.add(name: "Game", in: root)
+        game.executable = exe.path(percentEncoded: false)
+
+        func overlay(_ show: Bool, _ environment: [String: String] = [:]) throws -> String? {
+            try GameStore.launch(game, tool: tool, root: root, compatTools: tools, environment: environment,
+                                 showFPS: show, gamefixes: gamefixes).environment["BRIDGEPLAY_PERF_OVERLAY"]
+        }
+        #expect(try overlay(false) == nil)
+        #expect(try overlay(true) == "fps")
+        // The app's own environment never reaches the game.
+        #expect(try overlay(false, ["BRIDGEPLAY_PERF_OVERLAY": "detailed"]) == nil)
+
+        try FileManager.default.createDirectory(at: gamefixes, withIntermediateDirectories: true)
+        try Data("PERF_OVERLAY=0\n".utf8).write(to: gamefixes.appending(path: "default.conf"))
+        #expect(try overlay(true) == "fps")
+        try Data("BRIDGEPLAY_PERF_OVERLAY=summary\n".utf8).write(to: gamefixes.appending(path: "\(game.id).conf"))
+        #expect(try overlay(true) == nil)
+    }
+
     final class Calls: @unchecked Sendable {
         var flags: [Bool] = []
     }

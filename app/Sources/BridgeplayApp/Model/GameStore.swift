@@ -165,7 +165,8 @@ enum GameStore {
     // dropped, so nothing the app inherited points the run script at Steam or at another game.
     // `program` is for one that is not the game's own, such as its installer; the game's
     // arguments are only passed to its own. `showFPS` turns on wined3d's frame counter for the
-    // FPS window, on top of the WINEDEBUG the game would get anyway.
+    // FPS window, on top of the WINEDEBUG the game would get anyway, and overlay-shim's frame
+    // rate for games on a Metal layer (D3DMetal, DXMT, DXVK), which wined3d never counts.
     static func launch(
         _ game: StandaloneGame, program: URL? = nil, tool: InstalledTool, root: URL = SupportPaths.games,
         compatTools: URL = SupportPaths.Steam.compatTools,
@@ -194,6 +195,9 @@ enum GameStore {
         env["STEAM_COMPAT_INSTALL_PATH"] = executable.deletingLastPathComponent().path(percentEncoded: false)
         if showFPS {
             env["WINEDEBUG"] = WineFPS.debug(env["WINEDEBUG"] ?? WineFPS.confDebug(for: game.id, gamefixes: gamefixes))
+            if !WineFPS.confShowsOverlay(for: game.id, gamefixes: gamefixes) {
+                env["BRIDGEPLAY_PERF_OVERLAY"] = "fps"
+            }
         }
         return Launch(
             run: run, arguments: ["waitforexitandrun", executable.path(percentEncoded: false)] + (program == nil ? game.arguments : []),

@@ -33,6 +33,14 @@ enum WineFPS {
         return found
     }
 
+    // Whether the game's confs already turn on overlay-shim's performance overlay, at any level.
+    // Show FPS then leaves it as it is rather than lowering summary or detailed to fps.
+    static func confShowsOverlay(for id: String, gamefixes: URL = SupportPaths.gamefixes) -> Bool {
+        let text = [gamefixes.appending(path: "default.conf"), gamefixes.appending(path: "\(id).conf")]
+            .map { GameSettings.text(at: $0) }.joined(separator: "\n")
+        return GameDefaults.value(.perfOverlay, in: text).map { $0 != "0" } ?? false
+    }
+
     // Every reading in a stretch of the log, oldest first.
     static func readings(in text: String) -> [Double] {
         text.split(separator: "\n").compactMap { line in
