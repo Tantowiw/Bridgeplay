@@ -76,7 +76,7 @@ struct MyGamesView: View {
             Button("Cancel", role: .cancel) { model.removing = nil }
                 .keyboardShortcut(.defaultAction)
         } message: { _ in
-            Text("This deletes the game's prefix, with anything installed or saved in it. A game folder outside the prefix, such as one in Downloads, is kept. Back up the prefix in Prefixes first to keep it.")
+            Text("This deletes the game's prefix, with anything installed or saved in it. A game folder outside the prefix, such as one in Downloads, is kept. Back up the prefix in Games › Storage first to keep it.")
         }
         .confirmationDialog(
             String(localized: "Force quit \(model.quitting?.name ?? "")?"),

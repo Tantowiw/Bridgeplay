@@ -25101,24 +25101,24 @@
         }
       }
     },
-    "This deletes the game's prefix, with anything installed or saved in it. A game folder outside the prefix, such as one in Downloads, is kept. Back up the prefix in Prefixes first to keep it." : {
+    "This deletes the game's prefix, with anything installed or saved in it. A game folder outside the prefix, such as one in Downloads, is kept. Back up the prefix in Games › Storage first to keep it." : {
       "localizations" : {
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Questo elimina il prefisso del gioco, con tutto ciò che vi è installato o salvato. Una cartella del gioco fuori dal prefisso, ad esempio in Download, viene conservata. Per tenerlo, esegui prima il backup del prefisso in Prefissi."
+            "value" : "Questo elimina il prefisso del gioco, con tutto ciò che vi è installato o salvato. Una cartella del gioco fuori dal prefisso, ad esempio in Download, viene conservata. Per tenerlo, esegui prima il backup del prefisso in Giochi › Spazio."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Префикс игры будет удалён вместе со всем, что в нём установлено или сохранено. Папка игры вне префикса, например в «Загрузках», останется. Чтобы сохранить префикс, сначала сделайте его резервную копию на странице «Префиксы»."
+            "value" : "Префикс игры будет удалён вместе со всем, что в нём установлено или сохранено. Папка игры вне префикса, например в «Загрузках», останется. Чтобы сохранить префикс, сначала сделайте его резервную копию в разделе «Игры» › «Хранилище»."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "这会删除游戏的游戏容器，以及其中安装或保存的所有内容。游戏容器之外的游戏文件夹（例如“下载”中的文件夹）会被保留。如需保留游戏容器，请先在“游戏容器”中备份它。"
+            "value" : "这会删除游戏的游戏容器，以及其中安装或保存的所有内容。游戏容器之外的游戏文件夹（例如“下载”中的文件夹）会被保留。如需保留游戏容器，请先在“游戏”›“存储空间”中备份它。"
           }
         }
       }
