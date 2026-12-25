@@ -107,6 +107,8 @@ is "a Steam launch stages the whole bridge, the trigger and Steam.dll" \
 rm -f "$prefix/drive_c/windows/syswow64/"*
 is "a standalone launch on the same prefix keeps only steam.exe" "steam.exe " "$(stage 1)"
 is "the launch goes on" reached "$(cat "$work/out")"
+printf 'the player'"'"'s own\n' > "$pfx_steam/steamclient64.dll"
+is "a Steam file that isn't Bridgeplay's copy stays" "steam.exe steamclient64.dll " "$(stage 1)"
 
 echo "== the launch still goes through steam.exe"
 # steam.exe waits for every process the game starts, so a launcher that hands over to its

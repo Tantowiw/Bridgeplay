@@ -5943,8 +5943,17 @@ bridge_files="steamclient64.dll steamclient.dll tier0_s64.dll vstdlib_s64.dll ti
 bridge_files="$bridge_files lsteamclient.dll lsteamclient.so steam.exe"
 # A standalone game has no Steam client. With steamclient64.dll staged, steam.exe would load the
 # bridge, which stops the game when no native client loads; without it steam.exe skips its Steam
-# setup and still waits for the game's processes. Copies a Steam launch left are pruned.
-[ "$np_standalone" != 1 ] || bridge_files="steam.exe"
+# setup and still waits for the game's processes. Copies a Steam launch left are removed, but
+# only Bridgeplay's own: a file that differs from the bridge's is the player's.
+drop_steam_bridge() {
+  for f in $bridge_files; do
+    [ "$f" != steam.exe ] && [ -f "$prefix_steam/$f" ] || continue
+    src="$bridge_src/$f"
+    [ "$f" != lsteamclient.so ] || src="$bridge_src/${wine_unix##*/}/$f"
+    ! cmp -s "$src" "$prefix_steam/$f" || rm -f "$prefix_steam/$f"
+  done
+  bridge_files="steam.exe"
+}
 # A clone cannot cross drives, so a prefix on another drive clones from a copy of the
 # bridge kept beside that drive's templates.
 bridge_origin() {
@@ -5978,6 +5987,7 @@ bridge_inputs() {
 if [ -d "$bridge_src" ] && [ -n "$WINEPREFIX" ]; then
   mark "bridge staging"
   mkdir -p "$prefix_steam"
+  [ "$np_standalone" != 1 ] || drop_steam_bridge
   bridge_cache=""
   if [ -n "$STEAM_COMPAT_DATA_PATH" ] && ! same_volume "$bridge_src" "$STEAM_COMPAT_DATA_PATH" \
     && volume_clones "$STEAM_COMPAT_DATA_PATH"; then
