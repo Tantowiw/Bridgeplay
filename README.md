@@ -28,13 +28,13 @@
 
 ## About this fork
 
-This fork lets Bridgeplay play Windows games that are not on Steam, and fixes a few things in the WineCX engine found along the way. Everything else is upstream Bridgeplay. The fork's commits are rebased onto each upstream release. The default branch is currently based on upstream 0.7.71.
+This fork lets Bridgeplay play Windows games that are not on Steam, and fixes a few things in the WineCX engine found along the way. Everything else is upstream Bridgeplay. The fork's commits are rebased onto each upstream release. The default branch is currently based on upstream 0.7.81.
 
 | | |
 |---|---|
 | **My Games** page | Windows games that are not on Steam, beside upstream's **Games** page for your Steam games. **New Game** takes a name and a compatibility tool, then runs the game's installer in its own prefix. **Choose Program** sets what **Play** starts, from inside the prefix or from a folder unpacked anywhere. Games are kept in `~/Library/Application Support/bridgeplay-games`, which **Remove Everything** leaves alone. |
 | **Game Settings** | Graphics backend, Metal HUD, MSync, high resolution and frame generation for a game that has no Bridgeplay panel in Steam. The settings go into the game's `gamefixes/<appid>.conf`, and the sheet says where a Steam launch option overrides one of them. |
-| **Force Quit** | Stops every process in a hung game's prefix (`wineserver -k`). It is on the My Games page, and on the Prefixes page for Steam games and shortcuts. |
+| **Force Quit** | Stops every process in a hung game's prefix (`wineserver -k`). It is on the My Games page, and on the Storage tab of the Games page for Steam games and shortcuts. |
 | **FPS window** | Show FPS on the My Games page. Games on D3DMetal, DXMT or DXVK get Bridgeplay's frame rate overlay in their top-left corner. Games that wined3d draws through OpenGL, which Metal HUD and DXVK's HUD can't see, get a small frame counter over the game. |
 | **Standalone run script** | `BRIDGEPLAY_STANDALONE=1` runs a game without Steam's client. Steamclient, the overlay and `Steam.dll` are left out; only `steam.exe` is staged, so the script can wait for every process the game starts. |
 | **WineCX 11.17 fixes** | Legacy OpenGL contexts now get their extensions: Wine commit 1c2d9098 is backported into `win32u`. WMI now reports a system-managed page file (patched `wbemprox`), so games that refused to start with "Insufficient memory or disk space" can start. Sources, recipes and pins are in [`win32u-patch/`](win32u-patch/), [`wbemprox-patch/`](wbemprox-patch/) and [docs/WINECX.md](docs/WINECX.md). |
@@ -47,7 +47,7 @@ These are one person's results on one Apple Silicon Mac, not a promise. Other ga
 
 | Game | Result | Notes |
 |---|---|---|
-| Digimon SuperRumble (online, XIGNCODE) | Logged in and played | Runs as a Steam shortcut to the official launcher on D3DMetal. That is upstream Bridgeplay's own shortcut path; the fork only adds Force Quit on the Prefixes page for when it hangs. The website's **GAME START** button needs a `dsropen:` link handler, which is not in this repository yet. |
+| Digimon SuperRumble (online, XIGNCODE) | Logged in and played | Runs as a Steam shortcut to the official launcher on D3DMetal. That is upstream Bridgeplay's own shortcut path; the fork only adds Force Quit on the Games page's Storage tab for when it hangs. The website's **GAME START** button needs a `dsropen:` link handler, which is not in this repository yet. |
 
 **Online games are at your own risk.** XIGNCODE let the game start here, but it can change that at any time. Like upstream, this fork can't promise that anti-cheat won't flag or ban your account. See [Online games and anti-cheat](#online-games-and-anti-cheat).
 
