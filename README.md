@@ -60,7 +60,7 @@ These are one person's results on one Apple Silicon Mac, not a promise. Other ga
    scripts/build-local.sh
    ```
 2. Quit Steam. Replace `/Applications/Bridgeplay.app` with `build/Bridgeplay.app`, then open it.
-3. The build is signed ad hoc, so macOS forgets its App Management permission after every new build. In **System Settings › Privacy & Security › App Management**, remove Bridgeplay with − and add it again with +. Then click **Install** on the Status page. With Steam closed, `/Applications/Bridgeplay.app/Contents/MacOS/BridgeplayApp --install-into-steam` does the same thing.
+3. The build is signed ad hoc, so macOS forgets its App Management permission after every new build. In **System Settings › Privacy & Security › App Management**, remove Bridgeplay with − and add it again with +. Then click **Install** or **Update** on the Status page. macOS may ask for your login keychain password, because the certificate Bridgeplay signs Steam with is saved for the official app. `BridgeplayApp --install-into-steam` can't ask, so it stops there.
 
 Things to know:
 
