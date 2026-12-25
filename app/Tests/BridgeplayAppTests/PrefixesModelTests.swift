@@ -409,7 +409,7 @@ struct PrefixesModelTests {
             libraries: { [library] },
             stop: { prefix in
                 if prefix.appID == "1574480" { throw StepFailure(step: "Force Quit", detail: "still running") }
-                defer { running.add(prefix.appID, "", false) }
+                defer { running.add(prefix.appID, "") }
                 return running.calls.isEmpty
             })
         await model.load()
